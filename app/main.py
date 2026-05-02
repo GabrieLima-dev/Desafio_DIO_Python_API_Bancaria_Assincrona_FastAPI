@@ -2,9 +2,12 @@ from __future__ import annotations
 
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import OperationalError
 from sqlalchemy import text
 
@@ -57,3 +60,25 @@ app.add_middleware(
 app.include_router(health_router)
 app.include_router(auth_router)
 app.include_router(accounts_router)
+
+frontend_dist = Path("frontend/dist")
+frontend_index = frontend_dist / "index.html"
+
+if frontend_dist.exists():
+    assets_dir = frontend_dist / "assets"
+    if assets_dir.exists():
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="frontend-assets")
+
+    @app.get("/", include_in_schema=False)
+    async def serve_frontend_root() -> FileResponse:
+        return FileResponse(frontend_index)
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    async def serve_frontend_app(full_path: str) -> FileResponse:
+        requested_file = (frontend_dist / full_path).resolve()
+        frontend_root = frontend_dist.resolve()
+
+        if requested_file.is_file() and requested_file.is_relative_to(frontend_root):
+            return FileResponse(requested_file)
+
+        return FileResponse(frontend_index)

@@ -2,7 +2,8 @@ import React, { useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const DEFAULT_API_URL = import.meta.env.DEV ? "http://localhost:8000" : "";
+const API_URL = (import.meta.env.VITE_API_URL || DEFAULT_API_URL).replace(/\/$/, "");
 const REPOSITORY_URL =
   "https://github.com/GabrieLima-dev/Desafio_DIO_Python_API_Bancaria_Assincrona_FastAPI";
 const DOCS_URL = "https://docs.dbank.flowstechai.com";

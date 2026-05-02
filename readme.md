@@ -10,7 +10,7 @@ API RESTful assincrona para operacoes bancarias simples com FastAPI, SQLite, JWT
 - Saque autenticado com validacao de saldo.
 - Extrato autenticado com saldo atual e historico de transacoes.
 - Frontend React com Home institucional/documental Dbank, paginas separadas de login/cadastro, painel de conta e footer com links sociais.
-- Dockerfile para deploy em VPS com Docker/EasyPanel.
+- Dockerfile multi-stage para deploy em VPS com Docker/EasyPanel servindo API e Front juntos.
 
 ## Stack
 
@@ -77,7 +77,50 @@ npm install
 npm run dev
 ```
 
-O frontend usa `VITE_API_URL` quando definida. Sem essa variavel, ele chama `http://localhost:8000`.
+O frontend usa `VITE_API_URL` quando definida. Em desenvolvimento, sem essa
+variavel, ele chama `http://localhost:8000`. Em build de producao, sem essa
+variavel, ele chama a API por caminho relativo no mesmo dominio.
+
+## Deploy No EasyPanel Com API E Front Juntos
+
+O `Dockerfile` do projeto usa build multi-stage:
+
+1. A etapa Node executa `npm ci` e `npm run build` dentro de `frontend/`.
+2. A etapa Python instala o backend e copia `frontend/dist`.
+3. O FastAPI serve a API e tambem entrega a Home React no mesmo dominio.
+
+No EasyPanel, publique o app a partir do Dockerfile e exponha a porta interna:
+
+```text
+8000
+```
+
+Variaveis recomendadas para producao:
+
+```text
+BANK_DATABASE_URL=sqlite+aiosqlite:////data/bank.db
+BANK_JWT_SECRET_KEY=defina-uma-chave-forte-no-painel
+BANK_JWT_ALGORITHM=HS256
+BANK_ACCESS_TOKEN_EXPIRE_MINUTES=60
+BANK_FRONTEND_ORIGINS=https://seu-dominio.com
+```
+
+Para manter o SQLite persistente entre recriacoes do container, crie um volume
+persistente no EasyPanel apontando para:
+
+```text
+/data
+```
+
+Quando API e Front rodam no mesmo dominio, `VITE_API_URL` pode ficar vazia. O
+frontend chamara a API por caminho relativo, por exemplo `/auth/login` e
+`/accounts/statement`.
+
+Depois do deploy, valide:
+
+- Home: `https://seu-dominio.com/`
+- Swagger/OpenAPI: `https://seu-dominio.com/docs`
+- Healthcheck: `https://seu-dominio.com/health`
 
 Fluxo visual principal:
 
