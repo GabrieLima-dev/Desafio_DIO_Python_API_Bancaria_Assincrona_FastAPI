@@ -15,6 +15,7 @@ def test_register_login_and_protected_route(client):
 
     unauthorized_response = client.get("/accounts/statement")
     assert unauthorized_response.status_code == 401
+    assert unauthorized_response.json()["detail"] == "Credenciais de autenticação inválidas."
 
     authorized_response = client.get(
         "/accounts/statement",
@@ -31,3 +32,14 @@ def test_duplicate_username_is_rejected(client):
     duplicate_response = client.post("/auth/register", json=payload)
 
     assert duplicate_response.status_code == 409
+    assert duplicate_response.json()["detail"] == "Username já cadastrado."
+
+
+def test_invalid_login_message_is_translated(client):
+    response = client.post(
+        "/auth/login",
+        json={"username": "nao-existe", "password": "senha-errada"},
+    )
+
+    assert response.status_code == 401
+    assert response.json()["detail"] == "Username ou senha inválidos."

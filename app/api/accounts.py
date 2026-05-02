@@ -24,7 +24,7 @@ async def get_user_account(session: AsyncSession, user: User) -> Account:
     if account is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="Account not found",
+            detail="Conta não encontrada.",
         )
     return account
 
@@ -72,7 +72,7 @@ async def withdraw(
     if Decimal(account.balance) < payload.amount:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Insufficient balance",
+            detail="Saldo insuficiente.",
         )
 
     account.balance = Decimal(account.balance) - payload.amount

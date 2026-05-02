@@ -57,4 +57,4 @@ def test_rejects_invalid_amounts_and_insufficient_balance(client):
         headers=headers,
     )
     assert insufficient_balance.status_code == 400
-    assert insufficient_balance.json()["detail"] == "Insufficient balance"
+    assert insufficient_balance.json()["detail"] == "Saldo insuficiente."

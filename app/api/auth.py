@@ -22,7 +22,7 @@ async def register_user(
     if existing_user is not None:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail="Username already registered",
+            detail="Username já cadastrado.",
         )
 
     user = User(username=payload.username, password_hash=hash_password(payload.password))
@@ -41,7 +41,7 @@ async def login_user(
     if user is None or not verify_password(payload.password, user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid username or password",
+            detail="Username ou senha inválidos.",
         )
 
     return Token(access_token=create_access_token(subject=user.username))

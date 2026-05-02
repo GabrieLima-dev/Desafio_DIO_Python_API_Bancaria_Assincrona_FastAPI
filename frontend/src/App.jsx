@@ -6,7 +6,7 @@ const DEFAULT_API_URL = import.meta.env.DEV ? "http://localhost:8000" : "";
 const API_URL = (import.meta.env.VITE_API_URL || DEFAULT_API_URL).replace(/\/$/, "");
 const REPOSITORY_URL =
   "https://github.com/GabrieLima-dev/Desafio_DIO_Python_API_Bancaria_Assincrona_FastAPI";
-const DOCS_URL = "https://docs.dbank.flowstechai.com";
+const DOCS_URL = "https://dbank.flowstechai.com/docs";
 
 function formatCurrency(value) {
   return new Intl.NumberFormat("pt-BR", {
@@ -48,7 +48,7 @@ function App() {
     });
     const data = await response.json();
     if (!response.ok) {
-      throw new Error(data.detail || "Nao foi possivel concluir a operacao.");
+      throw new Error(data.detail || "Não foi possível concluir a operação.");
     }
     return data;
   }
@@ -76,8 +76,8 @@ function App() {
         type: "success",
         text:
           type === "register"
-            ? "Conta criada. Acesso liberado para sua area bancaria."
-            : "Login aprovado. Sua conta digital esta pronta para uso.",
+            ? "Conta criada. Acesso liberado para sua área bancária."
+            : "Login aprovado. Sua conta digital está pronta para uso.",
       });
     } catch (error) {
       setNotice({ type: "error", text: error.message });
@@ -88,7 +88,7 @@ function App() {
 
   async function submitOperation(type) {
     setIsLoading(true);
-    setNotice({ type: "info", text: "Processando operacao..." });
+    setNotice({ type: "info", text: "Processando operação..." });
     try {
       const data = await request(`/accounts/${type}`, {
         method: "POST",
@@ -98,7 +98,7 @@ function App() {
       setAmount("");
       setNotice({
         type: "success",
-        text: type === "deposit" ? "Deposito registrado no extrato." : "Saque aprovado.",
+        text: type === "deposit" ? "Depósito registrado no extrato." : "Saque aprovado.",
       });
     } catch (error) {
       setNotice({ type: "error", text: error.message });
@@ -130,9 +130,9 @@ function App() {
         {page === "login" && (
           <AuthPage
             title="Entre no DBANK"
-            intro="Acesse sua area bancaria com username e senha. Depois do login, voce visualiza saldo, operacoes e historico."
+            intro="Acesse sua área bancária com username e senha. Depois do login, você visualiza saldo, operações e histórico."
             submitLabel="Entrar"
-            alternateText="Ainda nao tem uma conta?"
+            alternateText="Ainda não tem uma conta?"
             alternateAction="Criar acesso"
             onAlternate={() => setPage("register")}
             onSubmit={(event) => submitAuth(event, "login")}
@@ -149,7 +149,7 @@ function App() {
             title="Crie seu acesso"
             intro="Cadastre um username e uma senha para abrir sua conta de teste no DBANK."
             submitLabel="Criar acesso"
-            alternateText="Ja tem acesso?"
+            alternateText="Já tem acesso?"
             alternateAction="Entrar"
             onAlternate={() => setPage("login")}
             onSubmit={(event) => submitAuth(event, "register")}
@@ -401,7 +401,7 @@ function Home({ onNavigate }) {
         </div>
         <div className="link-stack">
           <a href={DOCS_URL} rel="noreferrer" target="_blank">
-            docs.dbank.flowstechai.com
+            dbank.flowstechai.com/docs
           </a>
           <a href={REPOSITORY_URL} rel="noreferrer" target="_blank">
             Repositório no GitHub
@@ -528,7 +528,7 @@ function AccountPage({
     return (
       <div className="auth-required">
         <Logo />
-        <h1>Entre para acessar sua area bancaria.</h1>
+        <h1>Entre para acessar sua área bancária.</h1>
         <button className="accent-button" onClick={() => onNavigate("login")} type="button">
           Entrar
         </button>
@@ -540,9 +540,9 @@ function AccountPage({
     <div className="account-screen">
       <header className="account-header">
         <div>
-          <p className="eyebrow">Area bancaria</p>
-          <h1>Ola, {username}</h1>
-          <p>Seu acesso esta ativo. Registre operacoes e acompanhe o historico.</p>
+          <p className="eyebrow">Área bancária</p>
+          <h1>Olá, {username}</h1>
+          <p>Seu acesso está ativo. Registre operações e acompanhe o histórico.</p>
         </div>
         <div className="balance-card">
           <span>Saldo atual</span>
@@ -554,7 +554,7 @@ function AccountPage({
 
       <section className="bank-workspace">
         <div className="operation-card">
-          <h2>Nova operacao</h2>
+          <h2>Nova operação</h2>
           <label>
             Valor
             <input
@@ -576,10 +576,10 @@ function AccountPage({
 
         <div className={isHistoryExpanded ? "statement-card expanded" : "statement-card"}>
           <div className="statement-header">
-            <h2>Historico</h2>
+            <h2>Histórico</h2>
             {transactions.length > 4 && (
               <button
-                aria-label={isHistoryExpanded ? "Recolher historico" : "Expandir historico"}
+                aria-label={isHistoryExpanded ? "Recolher histórico" : "Expandir histórico"}
                 className="history-toggle"
                 onClick={() => setIsHistoryExpanded((current) => !current)}
                 type="button"
@@ -596,7 +596,7 @@ function AccountPage({
               {transactions.map((transaction) => (
                 <li key={transaction.id}>
                   <div>
-                    <span>{transaction.type === "deposit" ? "Deposito" : "Saque"}</span>
+                    <span>{transaction.type === "deposit" ? "Depósito" : "Saque"}</span>
                     <small>{formatDate(transaction.created_at)}</small>
                   </div>
                   <div className="transaction-values">

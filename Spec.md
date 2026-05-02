@@ -40,7 +40,7 @@
 
 7. RF-07 Home institucional Dbank
 - Arquivo(s) alvo: `frontend/src/App.jsx`, `frontend/src/styles.css`, `readme.md`
-- Mudanca proposta: transformar a Home em pagina publica de marketing/documentacao, com logo Dbank, link do repositorio e `docs.dbank.flowstechai.com`.
+- Mudanca proposta: transformar a Home em pagina publica de marketing/documentacao, com logo Dbank, link do repositorio e `https://dbank.flowstechai.com/docs`.
 - Criterio de validacao associado: build Vite e inspecao manual.
 
 8. RF-08 Feedbacks de autenticacao

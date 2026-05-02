@@ -24,7 +24,7 @@ async def get_current_user(
     if credentials is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid authentication credentials",
+            detail="Credenciais de autenticação inválidas.",
             headers={"WWW-Authenticate": "Bearer"},
         )
 
@@ -32,7 +32,7 @@ async def get_current_user(
     if not payload or not payload.get("sub"):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid authentication credentials",
+            detail="Credenciais de autenticação inválidas.",
             headers={"WWW-Authenticate": "Bearer"},
         )
 
@@ -40,7 +40,7 @@ async def get_current_user(
     if user is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid authentication credentials",
+            detail="Credenciais de autenticação inválidas.",
             headers={"WWW-Authenticate": "Bearer"},
         )
     return user

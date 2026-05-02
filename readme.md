@@ -1,14 +1,14 @@
-# Desafio: API Bancaria Assincrona com FastAPI
+# Desafio: API Bancária Assíncrona com FastAPI
 
-API RESTful assincrona para operacoes bancarias simples com FastAPI, SQLite, JWT Bearer, frontend React e documentacao OpenAPI.
+API RESTful assíncrona para operações bancárias simples com FastAPI, SQLite, JWT Bearer, frontend React e documentação OpenAPI.
 
 ## Funcionalidades
 
-- Cadastro de usuario com conta corrente criada automaticamente.
+- Cadastro de usuário com conta corrente criada automaticamente.
 - Login com token JWT Bearer.
-- Deposito autenticado com validacao de valor positivo.
-- Saque autenticado com validacao de saldo.
-- Extrato autenticado com saldo atual e historico de transacoes.
+- Depósito autenticado com validação de valor positivo.
+- Saque autenticado com validação de saldo.
+- Extrato autenticado com saldo atual e histórico de transações.
 - Frontend React com Home institucional/documental Dbank, paginas separadas de login/cadastro, painel de conta e footer com links sociais.
 - Dockerfile multi-stage para deploy em VPS com Docker/EasyPanel servindo API e Front juntos.
 
@@ -125,10 +125,10 @@ Depois do deploy, valide:
 Fluxo visual principal:
 
 1. Acesse a Home em `http://127.0.0.1:5173`.
-2. Explore a apresentacao publica do Dbank, com explicacao do projeto, tecnologias, regras de negocio, mockups, link para o repositorio e `docs.dbank.flowstechai.com`.
+2. Explore a apresentacao publica do Dbank, com explicacao do projeto, tecnologias, regras de negocio, mockups, link para o repositorio e `https://dbank.flowstechai.com/docs`.
 3. Use a sidebar para abrir `Criar acesso` ou `Entrar`.
 4. Informe `username` e senha.
-5. Depois da autenticacao, a tela `Conta` mostra saldo, deposito, saque e historico com data e saldo apos cada operacao.
+5. Depois da autenticação, a tela `Conta` mostra saldo, depósito, saque e histórico com data e saldo após cada operação.
 
 ## Testes E Qualidade
 
